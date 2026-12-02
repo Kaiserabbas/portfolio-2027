@@ -22,8 +22,8 @@ export default function Hero() {
   const typedTitle = useTypewriter(TITLES, { speed: 80, deleteSpeed: 50, pause: 2200 });
 
   return (
-    <section className="bg-white dark:bg-gray-950 pt-5 sm:pt-7 lg:pt-8 pb-16 lg:pb-24 px-4 overflow-hidden">
-      <div className="max-w-7xl mx-auto">
+    <section className="relative bg-transparent pt-5 sm:pt-7 lg:pt-8 pb-12 lg:pb-14 px-4 overflow-hidden">
+      <div className="relative z-10 max-w-7xl mx-auto">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* Left: Text */}
           <div className="animate-[fadeInUp_0.7s_ease-out_forwards]">

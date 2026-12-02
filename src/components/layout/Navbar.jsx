@@ -70,8 +70,8 @@ export default function Navbar({ isDark, toggleTheme }) {
     <>
     <header className={`sticky top-0 z-50 transition-all duration-300 ${
       scrolled
-        ? 'bg-white/95 dark:bg-gray-950/95 backdrop-blur-xl shadow-sm border-b border-gray-200/80 dark:border-gray-800'
-        : 'bg-white/80 dark:bg-gray-950/80 backdrop-blur-md border-b border-gray-100/60 dark:border-gray-900'
+        ? 'bg-transparent backdrop-blur-md border-b border-gray-200/30 dark:border-gray-800/30'
+        : 'bg-transparent border-b border-transparent'
     }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20 sm:h-24 py-2 sm:py-2.5">

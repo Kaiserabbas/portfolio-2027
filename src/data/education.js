@@ -7,6 +7,7 @@ export const education = [
     year: '2005',
     description: 'Advanced degree in agricultural science with focus on sustainable farming practices and modern crop management techniques.',
     color: 'blue',
+    logo: '/images/logos/uaf.png',
   },
   {
     id: 2,
@@ -16,6 +17,7 @@ export const education = [
     year: '2003',
     description: 'Comprehensive undergraduate degree covering core agronomy, horticulture, and agricultural engineering principles.',
     color: 'green',
+    logo: '/images/logos/uaf.png',
   },
   {
     id: 3,
@@ -25,6 +27,7 @@ export const education = [
     year: '2023',
     description: 'Intensive coding bootcamp specializing in full-stack web development, React, Node.js, and modern JavaScript frameworks.',
     color: 'purple',
+    logo: '/images/logos/microverse.png',
     credentialUrl: 'https://www.credential.net/773f07aa-a60e-4f81-b02f-b23953166504#gs.566oes',
   },
   {
@@ -35,5 +38,6 @@ export const education = [
     year: '2024',
     description: 'Specialized training in design principles, UI/UX design, Canva Pro, Adobe Creative Suite, and interactive web design.',
     color: 'orange',
+    logo: '/images/logos/microverse.png',
   },
 ];

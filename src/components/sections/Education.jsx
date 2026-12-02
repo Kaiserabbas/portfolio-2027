@@ -1,72 +1,166 @@
-import { RiGraduationCapLine, RiMapPinLine, RiCalendarLine, RiExternalLinkLine, RiShieldCheckLine } from 'react-icons/ri';
+import { useState, useRef, useEffect } from 'react';
+import {
+  RiGraduationCapLine,
+  RiMapPinLine,
+  RiExternalLinkLine,
+  RiShieldCheckLine,
+  RiArrowRightSLine,
+  RiArrowDownSLine,
+} from 'react-icons/ri';
 import { education } from '../../data/education';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
 
-export default function Education() {
-  const { ref, isVisible } = useScrollAnimation();
+function EducationItem({ edu, index, isOpen, onToggle }) {
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          el.classList.add('visible');
+          observer.unobserve(el);
+        }
+      },
+      { threshold: 0.08 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <section className="py-24 px-4 bg-white dark:bg-gray-950">
-      <div className="max-w-6xl mx-auto">
-        <div ref={ref} className={`fade-up ${isVisible ? 'visible' : ''} mb-12`}>
-          <h2 className="section-title mb-3">Education</h2>
-          <p className="text-gray-600 dark:text-gray-400 text-lg">Academic foundations and professional development</p>
+    <div
+      ref={ref}
+      className="fade-up w-full"
+      style={{ transitionDelay: `${index * 60}ms` }}
+      data-state={isOpen ? 'open' : 'closed'}
+    >
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-expanded={isOpen}
+        className="w-full flex items-center justify-between gap-x-3 text-left cursor-pointer group p-0 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/50"
+      >
+        <div className="flex items-center gap-x-3 flex-1 min-w-0">
+          {/* Circular Institution Icon */}
+          <div className="w-9 h-9 md:w-10 md:h-10 rounded-full border border-gray-200 dark:border-gray-700 ring-2 ring-gray-100 dark:ring-gray-800 shadow-sm overflow-hidden flex-none bg-white dark:bg-gray-800 flex items-center justify-center p-1 text-primary-500 dark:text-emerald-400 transition-transform duration-200 group-hover:scale-105">
+            {edu.logo ? (
+              <img
+                src={edu.logo}
+                alt={edu.institution}
+                className="w-full h-full object-contain rounded-full"
+                loading="lazy"
+              />
+            ) : (
+              <RiGraduationCapLine size={18} />
+            )}
+          </div>
+
+          {/* Institution + Dual Chevron & Degree */}
+          <div className="flex-1 min-w-0 flex flex-col gap-0.5">
+            <div className="font-semibold text-sm sm:text-base leading-none text-gray-900 dark:text-white flex items-center gap-1.5">
+              <span className="truncate">{edu.institution}</span>
+              <span
+                className="relative inline-flex items-center justify-center w-3.5 h-3.5 text-gray-400 dark:text-gray-500 flex-none"
+                aria-hidden="true"
+              >
+                <RiArrowRightSLine
+                  size={16}
+                  className={`absolute transition-all duration-300 ease-out ${
+                    isOpen
+                      ? 'opacity-0 translate-x-0'
+                      : 'opacity-0 translate-x-0 group-hover:opacity-100 group-hover:translate-x-1'
+                  }`}
+                />
+                <RiArrowDownSLine
+                  size={16}
+                  className={`absolute transition-all duration-200 ${
+                    isOpen ? 'opacity-100 rotate-180' : 'opacity-0 rotate-0'
+                  }`}
+                />
+              </span>
+            </div>
+            <div className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 truncate">
+              {edu.degree}
+            </div>
+          </div>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-6">
-          {education.map((edu, i) => (
-            <div
-              key={edu.id}
-              className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-emerald-100 bg-gradient-to-br from-white via-white to-emerald-50/70 p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-emerald-300 hover:shadow-xl hover:shadow-emerald-950/10 dark:border-gray-700 dark:from-gray-900 dark:via-gray-900 dark:to-emerald-950/20 dark:hover:border-emerald-700 sm:p-7"
-              style={{ animationDelay: `${i * 100}ms` }}
-            >
-              <span className="absolute bottom-0 left-0 top-0 w-1 bg-gradient-to-b from-emerald-600 to-cyan-500 opacity-70 transition-opacity group-hover:opacity-100" />
-              <div>
-                <div className="mb-5 flex items-start justify-between gap-3">
-                  <div className="flex min-w-0 items-start gap-3.5">
-                    <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-700 to-teal-500 text-white shadow-md shadow-emerald-800/20 transition-transform duration-300 group-hover:scale-105">
-                      <RiGraduationCapLine size={23} />
-                    </div>
-                    <div className="min-w-0 pt-0.5">
-                      <h3 className="text-base font-bold leading-snug text-gray-900 transition-colors group-hover:text-emerald-700 dark:text-white dark:group-hover:text-emerald-300 sm:text-lg">
-                        {edu.degree}
-                      </h3>
-                      <p className="mt-1 text-sm font-semibold text-emerald-800/80 dark:text-emerald-300/90">
-                        {edu.institution}
-                      </p>
-                      <p className="mt-1 flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400">
-                        <RiMapPinLine size={13} className="text-emerald-600 dark:text-emerald-400 flex-shrink-0" />
-                        {edu.location}
-                      </p>
-                    </div>
-                  </div>
+        {/* Year */}
+        <div className="flex items-center gap-1 text-xs tabular-nums text-gray-500 dark:text-gray-400 text-right flex-none">
+          <span>{edu.year}</span>
+        </div>
+      </button>
 
-                  <span className="inline-flex flex-shrink-0 items-center gap-1.5 rounded-lg border border-emerald-100 bg-emerald-50 px-2.5 py-1.5 text-xs font-bold text-emerald-800 dark:border-emerald-900/60 dark:bg-emerald-950/50 dark:text-emerald-300">
-                    <RiCalendarLine size={13} />
-                    {edu.year}
-                  </span>
-                </div>
-
-                <p className="border-t border-emerald-100/70 pt-4 text-sm leading-relaxed text-gray-600 dark:border-emerald-900/40 dark:text-gray-300">
-                  {edu.description}
-                </p>
-
-                {edu.credentialUrl && (
-                  <div className="mt-4 pt-3 border-t border-emerald-100/60 dark:border-emerald-900/30 flex items-center justify-between">
-                    <a
-                      href={edu.credentialUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:text-emerald-900 dark:hover:text-emerald-300 transition hover:underline"
-                    >
-                      <RiShieldCheckLine size={15} className="text-emerald-600 dark:text-emerald-400" />
-                      <span>Verify Credential on Credential.net</span>
-                      <RiExternalLinkLine size={13} />
-                    </a>
-                  </div>
-                )}
-              </div>
+      {/* Expandable Details */}
+      <div
+        className={`grid transition-[grid-template-rows,opacity,margin] duration-300 ease-out ${
+          isOpen
+            ? 'grid-rows-[1fr] opacity-100 mt-3'
+            : 'grid-rows-[0fr] opacity-0 mt-0'
+        }`}
+        aria-hidden={!isOpen}
+      >
+        <div className="overflow-hidden">
+          <div className="pl-12 md:pl-[52px] space-y-2.5 pb-1">
+            <div className="flex items-center gap-1.5 text-xs text-gray-500 dark:text-gray-400">
+              <RiMapPinLine size={13} className="flex-shrink-0" />
+              <span>{edu.location}</span>
             </div>
+
+            <p className="text-gray-600 dark:text-gray-400 text-xs sm:text-sm leading-relaxed">
+              {edu.description}
+            </p>
+
+            {edu.credentialUrl && (
+              <div className="pt-1">
+                <a
+                  href={edu.credentialUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary-500 dark:text-emerald-400 hover:underline"
+                >
+                  <RiShieldCheckLine size={15} />
+                  <span>Verify Credential on Credential.net</span>
+                  <RiExternalLinkLine size={13} />
+                </a>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function Education() {
+  const { ref, isVisible } = useScrollAnimation();
+  const [openId, setOpenId] = useState(null);
+
+  const handleToggle = (id) => {
+    setOpenId((prev) => (prev === id ? null : id));
+  };
+
+  return (
+    <section className="py-12 sm:py-14 px-4 bg-white dark:bg-gray-950">
+      <div className="max-w-4xl mx-auto">
+        <div ref={ref} className={`fade-up ${isVisible ? 'visible' : ''} mb-10`}>
+          <h2 className="section-title mb-3">Education</h2>
+          <p className="text-gray-600 dark:text-gray-400 text-lg">
+            Academic foundations and professional development
+          </p>
+        </div>
+
+        <div className="w-full grid gap-6">
+          {education.map((edu, i) => (
+            <EducationItem
+              key={edu.id}
+              edu={edu}
+              index={i}
+              isOpen={openId === edu.id}
+              onToggle={() => handleToggle(edu.id)}
+            />
           ))}
         </div>
       </div>

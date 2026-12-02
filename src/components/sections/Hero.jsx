@@ -45,8 +45,8 @@ export default function Hero() {
           {/* Left: Text */}
           <div className="animate-[fadeInUp_0.7s_ease-out_forwards] pt-0 px-2 pb-2 sm:px-4 sm:pb-4">
             {/* Status badge */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-emerald-700/15 via-teal-600/15 to-sky-500/15 dark:from-emerald-500/20 dark:via-teal-500/20 dark:to-sky-500/20 backdrop-blur-md border border-emerald-500/30 dark:border-emerald-400/30 text-emerald-800 dark:text-emerald-200 shadow-sm text-xs sm:text-sm font-semibold mb-4">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-gradient-to-r from-emerald-700/15 via-teal-600/15 to-sky-500/15 dark:from-emerald-500/20 dark:via-teal-500/20 dark:to-sky-500/20 backdrop-blur-md border border-emerald-500/30 dark:border-emerald-400/30 text-emerald-800 dark:text-emerald-200 shadow-sm text-[11px] font-semibold mb-4">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
               Available for projects in Gulf &amp; Remote
             </div>
 

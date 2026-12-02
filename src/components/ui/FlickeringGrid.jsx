@@ -68,8 +68,8 @@ export default function FlickeringGrid({
     resizeObserver.observe(container);
 
     let lastTime = performance.now();
-    const colorRgb = isDark ? '229, 231, 235' : '17, 24, 39';
-    const effectiveMaxOpacity = isDark ? maxOpacity : maxOpacity * 0.65;
+    const colorRgb = isDark ? '52, 211, 153' : '26, 118, 89';
+    const effectiveMaxOpacity = isDark ? maxOpacity : maxOpacity * 0.75;
 
     const render = (now) => {
       const dt = Math.min((now - lastTime) / 1000, 0.1);

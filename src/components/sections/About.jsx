@@ -7,7 +7,7 @@ export default function About() {
   const { ref, isVisible } = useScrollAnimation();
 
   return (
-    <section id="about" className="py-24 px-4 bg-white dark:bg-gray-950">
+    <section id="about" className="py-12 sm:py-14 px-4 bg-white dark:bg-gray-950">
       <div className="max-w-6xl mx-auto">
         <div ref={ref} className={`fade-up ${isVisible ? 'visible' : ''}`}>
           <div className="grid lg:grid-cols-2 gap-12 items-center">

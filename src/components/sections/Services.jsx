@@ -97,7 +97,7 @@ export default function Services() {
   const { ref, isVisible } = useScrollAnimation();
 
   return (
-    <section id="services" className="py-24 px-4 bg-white dark:bg-gray-950">
+    <section id="services" className="py-12 sm:py-14 px-4 bg-white dark:bg-gray-950">
       <div className="max-w-7xl mx-auto">
         <div ref={ref} className={`fade-up ${isVisible ? 'visible' : ''} mb-12`}>
           <h2 className="section-title mb-3">Services I Offer</h2>

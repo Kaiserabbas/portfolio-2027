@@ -30,7 +30,7 @@ export default function Projects() {
   const hasMore = filtered.length > PAGE_SIZE && !showAll;
 
   return (
-    <section id="projects" className="py-24 px-4 bg-gray-50 dark:bg-gray-900">
+    <section id="projects" className="py-12 sm:py-14 px-4 bg-gray-50 dark:bg-gray-900">
       <div className="max-w-7xl mx-auto">
         <div ref={ref} className={`fade-up ${isVisible ? 'visible' : ''} mb-3`}>
           <h2 className="section-title mb-3">Featured Projects</h2>

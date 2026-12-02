@@ -15,7 +15,12 @@
   }
 
   html {
-    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+    letter-spacing: -0.02em;
   }
 
   body {
@@ -72,19 +77,19 @@
 
   /* Section Titles */
   .section-title {
-    @apply text-4xl font-bold text-gray-900 dark:text-white relative pb-4;
+    @apply text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white relative pb-3;
   }
   .section-title::after {
     content: '';
-    @apply absolute bottom-0 left-0 w-16 h-1 rounded-full;
+    @apply absolute bottom-0 left-0 w-14 h-1 rounded-full;
     background: linear-gradient(90deg, #1a7659 0%, #0ea5e9 100%);
   }
   .section-title-center {
-    @apply text-4xl font-bold text-gray-900 dark:text-white relative pb-4 text-center;
+    @apply text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white relative pb-3 text-center;
   }
   .section-title-center::after {
     content: '';
-    @apply absolute bottom-0 left-1/2 -translate-x-1/2 w-16 h-1 rounded-full;
+    @apply absolute bottom-0 left-1/2 -translate-x-1/2 w-14 h-1 rounded-full;
     background: linear-gradient(90deg, #1a7659 0%, #0ea5e9 100%);
   }
 

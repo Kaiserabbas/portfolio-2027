@@ -5,6 +5,7 @@ import {
   RiGraduationCapLine, RiIdCardLine, RiBriefcaseLine,
   RiCodeSSlashLine, RiExternalLinkLine, RiVerifiedBadgeFill,
   RiEyeLine, RiCloseLine, RiArrowRightLine,
+  RiArrowRightSLine, RiArrowDownSLine,
 } from 'react-icons/ri';
 import { certifications } from '../../data/certifications';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
@@ -23,6 +24,7 @@ const iconMap = {
 export default function Certifications() {
   const { ref, isVisible } = useScrollAnimation();
   const [activeTab, setActiveTab] = useState('all');
+  const [openId, setOpenId] = useState(null);
   const [activeModalCert, setActiveModalCert] = useState(null);
 
   const filteredCerts = certifications.filter((cert) => {
@@ -32,34 +34,38 @@ export default function Certifications() {
     return true;
   });
 
+  const handleToggle = (id) => {
+    setOpenId((prev) => (prev === id ? null : id));
+  };
+
   return (
-    <section id="certifications" className="py-24 px-4 bg-white dark:bg-gray-950">
-      <div className="max-w-6xl mx-auto">
-        <div ref={ref} className={`fade-up ${isVisible ? 'visible' : ''} mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6`}>
+    <section id="certifications" className="py-12 sm:py-14 px-4 bg-white dark:bg-gray-950">
+      <div className="max-w-4xl mx-auto">
+        <div ref={ref} className={`fade-up ${isVisible ? 'visible' : ''} mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4`}>
           <div>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 mb-3">
               <RiVerifiedBadgeFill size={14} />
               <span>Verified Qualifications</span>
             </div>
-            <h2 className="section-title mb-3">Certifications &amp; Credentials</h2>
-            <p className="text-gray-600 dark:text-gray-400 text-lg">
+            <h2 className="section-title mb-2">Certifications &amp; Credentials</h2>
+            <p className="text-gray-600 dark:text-gray-400 text-base sm:text-lg">
               Software engineering credentials verified on Credential.net and specialized industry training
             </p>
           </div>
 
           <Link
             to="/credentials"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-emerald-700 dark:text-emerald-400 hover:text-emerald-900 dark:hover:text-emerald-300 transition group self-start md:self-auto"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-emerald-700 dark:text-emerald-400 hover:text-emerald-900 dark:hover:text-emerald-300 transition group self-start md:self-auto flex-shrink-0"
           >
-            <span>View Full Credentials Gallery</span>
+            <span>View Full Gallery</span>
             <RiArrowRightLine size={16} className="transition-transform group-hover:translate-x-1" />
           </Link>
         </div>
 
         {/* Tab Filters */}
-        <div className="flex flex-wrap gap-2 mb-8">
+        <div className="flex flex-wrap gap-2 mb-6">
           <button
-            onClick={() => setActiveTab('all')}
+            onClick={() => { setActiveTab('all'); setOpenId(null); }}
             className={`px-4 py-2 rounded-xl text-xs font-semibold transition ${
               activeTab === 'all'
                 ? 'bg-gradient-to-r from-emerald-700 to-teal-600 text-white shadow-sm'
@@ -69,7 +75,7 @@ export default function Certifications() {
             All Credentials ({certifications.length})
           </button>
           <button
-            onClick={() => setActiveTab('software')}
+            onClick={() => { setActiveTab('software'); setOpenId(null); }}
             className={`px-4 py-2 rounded-xl text-xs font-semibold transition ${
               activeTab === 'software'
                 ? 'bg-gradient-to-r from-emerald-700 to-teal-600 text-white shadow-sm'
@@ -79,7 +85,7 @@ export default function Certifications() {
             Software Development ({certifications.filter(c => c.category === 'software').length})
           </button>
           <button
-            onClick={() => setActiveTab('engineering')}
+            onClick={() => { setActiveTab('engineering'); setOpenId(null); }}
             className={`px-4 py-2 rounded-xl text-xs font-semibold transition ${
               activeTab === 'engineering'
                 ? 'bg-gradient-to-r from-emerald-700 to-teal-600 text-white shadow-sm'
@@ -90,103 +96,120 @@ export default function Certifications() {
           </button>
         </div>
 
-        {/* Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {filteredCerts.map((cert, i) => {
+        {/* Collapsible Certifications List */}
+        <div className="w-full grid gap-5">
+          {filteredCerts.map((cert) => {
             const Icon = iconMap[cert.icon] || RiMedalLine;
             const isSoftware = cert.category === 'software';
+            const isOpen = openId === cert.id;
 
             return (
               <div
                 key={cert.id}
-                className={`flex flex-col justify-between rounded-2xl bg-gray-50/80 dark:bg-gray-900/80 border p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${
-                  isSoftware
-                    ? 'border-emerald-200/90 dark:border-emerald-900/40 hover:border-emerald-400 dark:hover:border-emerald-600'
-                    : 'border-gray-200 dark:border-gray-800 hover:border-orange-400 dark:hover:border-orange-500'
-                }`}
-                style={{ transitionDelay: `${i * 60}ms` }}
+                className="w-full"
+                data-state={isOpen ? 'open' : 'closed'}
               >
-                <div>
-                  {/* Top Bar with Icon & Year / Badge */}
-                  <div className="flex items-start justify-between gap-3 mb-3">
-                    <div className="flex items-center gap-3">
-                      <div className={`w-10 h-10 flex items-center justify-center rounded-xl flex-shrink-0 ${
+                <button
+                  type="button"
+                  onClick={() => handleToggle(cert.id)}
+                  aria-expanded={isOpen}
+                  className="w-full flex items-center justify-between gap-x-3 text-left cursor-pointer group p-0 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/50"
+                >
+                  <div className="flex items-center gap-x-3 flex-1 min-w-0">
+                    {/* Circular Icon */}
+                    <div
+                      className={`w-9 h-9 md:w-10 md:h-10 rounded-full border border-gray-200 dark:border-gray-700 ring-2 ring-gray-100 dark:ring-gray-800 shadow-sm overflow-hidden flex-none bg-white dark:bg-gray-800 flex items-center justify-center transition-transform duration-200 group-hover:scale-105 ${
                         isSoftware
-                          ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300'
-                          : 'bg-orange-100 dark:bg-orange-950/40 text-orange-600 dark:text-orange-400'
-                      }`}>
-                        <Icon size={20} />
+                          ? 'text-emerald-600 dark:text-emerald-400'
+                          : 'text-orange-500 dark:text-orange-400'
+                      }`}
+                    >
+                      <Icon size={18} />
+                    </div>
+
+                    {/* Title + Dual Chevron & Issuer */}
+                    <div className="flex-1 min-w-0 flex flex-col gap-0.5">
+                      <div className="font-semibold text-sm sm:text-base leading-none text-gray-900 dark:text-white flex items-center gap-1.5">
+                        <span className="truncate">{cert.title}</span>
+                        <span
+                          className="relative inline-flex items-center justify-center w-3.5 h-3.5 text-gray-400 dark:text-gray-500 flex-none"
+                          aria-hidden="true"
+                        >
+                          <RiArrowRightSLine
+                            size={16}
+                            className={`absolute transition-all duration-300 ease-out ${
+                              isOpen
+                                ? 'opacity-0 translate-x-0'
+                                : 'opacity-0 translate-x-0 group-hover:opacity-100 group-hover:translate-x-1'
+                            }`}
+                          />
+                          <RiArrowDownSLine
+                            size={16}
+                            className={`absolute transition-all duration-200 ${
+                              isOpen ? 'opacity-100 rotate-180' : 'opacity-0 rotate-0'
+                            }`}
+                          />
+                        </span>
                       </div>
-                      <div>
-                        <p className="font-bold text-gray-900 dark:text-white text-sm leading-snug">
-                          {cert.title}
-                        </p>
-                        <p className="text-xs text-emerald-700 dark:text-emerald-400 font-semibold mt-0.5">
-                          {cert.issuer || (isSoftware ? 'Microverse' : 'Verified')}
-                        </p>
+                      <div className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 truncate">
+                        {cert.issuer || (isSoftware ? 'Microverse' : 'Verified')}
                       </div>
                     </div>
-                    <span className="text-xs font-semibold px-2 py-1 rounded-md bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 flex-shrink-0">
-                      {cert.year}
-                    </span>
                   </div>
 
-                  {/* Thumbnail Preview for Software Certs */}
-                  {cert.imageUrl && (
-                    <div
-                      className="relative my-3 rounded-xl overflow-hidden bg-white dark:bg-gray-950 border border-gray-200 dark:border-gray-800 cursor-pointer group"
-                      onClick={() => setActiveModalCert(cert)}
-                    >
-                      <img
-                        src={cert.imageUrl}
-                        alt={cert.title}
-                        className="w-full h-32 object-contain p-2 transition-transform duration-300 group-hover:scale-105"
-                        loading="lazy"
-                      />
-                      <div className="absolute inset-0 bg-gray-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-1.5 text-white text-xs font-semibold">
-                        <RiEyeLine size={16} />
-                        <span>Preview Certificate</span>
+                  {/* Year */}
+                  <div className="flex items-center gap-1 text-xs tabular-nums text-gray-500 dark:text-gray-400 text-right flex-none">
+                    <span>{cert.year}</span>
+                  </div>
+                </button>
+
+                {/* Expandable Details */}
+                <div
+                  className={`grid transition-[grid-template-rows,opacity,margin] duration-300 ease-out ${
+                    isOpen
+                      ? 'grid-rows-[1fr] opacity-100 mt-3'
+                      : 'grid-rows-[0fr] opacity-0 mt-0'
+                  }`}
+                  aria-hidden={!isOpen}
+                >
+                  <div className="overflow-hidden">
+                    <div className="pl-12 md:pl-[52px] space-y-2.5 pb-1">
+                      <p className="text-gray-600 dark:text-gray-400 text-xs sm:text-sm leading-relaxed">
+                        {cert.description}
+                      </p>
+                      {cert.detail && (
+                        <p className="text-xs text-gray-400 dark:text-gray-500 font-mono">
+                          {cert.detail}
+                        </p>
+                      )}
+
+                      <div className="flex flex-wrap items-center gap-4 pt-1">
+                        {cert.link && (
+                          <a
+                            href={cert.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline"
+                          >
+                            <RiVerifiedBadgeFill size={14} />
+                            <span>Verify on Credential.net</span>
+                            <RiExternalLinkLine size={12} />
+                          </a>
+                        )}
+
+                        {cert.imageUrl && (
+                          <button
+                            type="button"
+                            onClick={() => setActiveModalCert(cert)}
+                            className="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition"
+                          >
+                            <RiEyeLine size={14} />
+                            <span>Preview Certificate</span>
+                          </button>
+                        )}
                       </div>
                     </div>
-                  )}
-
-                  <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-300 mb-2 leading-relaxed">
-                    {cert.description}
-                  </p>
-                  <p className="text-2xs text-gray-400 dark:text-gray-500 font-mono mb-3">
-                    {cert.detail}
-                  </p>
-                </div>
-
-                {/* Bottom link */}
-                <div className="pt-3 border-t border-gray-200/60 dark:border-gray-800/60 flex items-center justify-between gap-2">
-                  {cert.link ? (
-                    <a
-                      href={cert.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:text-emerald-900 dark:hover:text-emerald-300 transition hover:underline"
-                    >
-                      <RiVerifiedBadgeFill size={14} className="text-emerald-600 dark:text-emerald-400" />
-                      <span>Verify on Credential.net</span>
-                      <RiExternalLinkLine size={12} />
-                    </a>
-                  ) : (
-                    <span className="text-2xs text-gray-400 dark:text-gray-500">
-                      Issued in {cert.year}
-                    </span>
-                  )}
-
-                  {cert.imageUrl && (
-                    <button
-                      onClick={() => setActiveModalCert(cert)}
-                      className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition p-1"
-                      title="Preview Certificate"
-                      aria-label="Preview Certificate"
-                    >
-                      <RiEyeLine size={16} />
-                    </button>
-                  )}
+                  </div>
                 </div>
               </div>
             );

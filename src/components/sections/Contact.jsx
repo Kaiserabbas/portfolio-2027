@@ -37,19 +37,19 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-12 sm:py-14 px-4 bg-gray-50 dark:bg-gray-900">
+    <section id="contact" className="py-8 sm:py-10 px-6 sm:px-8 bg-gray-50 dark:bg-gray-900">
       <div className="max-w-6xl mx-auto">
-        <div ref={ref} className={`fade-up ${isVisible ? 'visible' : ''} mb-12`}>
-          <h2 className="section-title mb-3">Get In Touch</h2>
-          <p className="text-gray-600 dark:text-gray-400 text-lg max-w-xl">
+        <div ref={ref} className={`fade-up ${isVisible ? 'visible' : ''} mb-8`}>
+          <h2 className="section-title mb-2">Get In Touch</h2>
+          <p className="text-gray-600 dark:text-gray-400 text-sm sm:text-base max-w-xl">
             Let's discuss your next landscape project or AI-powered web solution
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-10">
+        <div className="grid lg:grid-cols-2 gap-6 lg:gap-8">
           {/* Contact Info */}
-          <div className="space-y-5">
-            <div className="bg-white dark:bg-gray-800 rounded-2xl p-7 shadow-sm border border-gray-100 dark:border-gray-700">
+          <div className="space-y-4">
+            <div className="bg-white dark:bg-gray-800 rounded-2xl p-5 sm:p-6 shadow-sm border border-gray-100 dark:border-gray-700">
               <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-6">Contact Information</h3>
 
               <div className="space-y-5">

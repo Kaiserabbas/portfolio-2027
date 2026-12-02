@@ -171,16 +171,20 @@ export default function Experience() {
   };
 
   return (
-    <section id="experience" className="py-12 sm:py-14 px-4 bg-gray-50 dark:bg-gray-900">
-      <div className="max-w-4xl mx-auto">
-        <div ref={ref} className={`fade-up ${isVisible ? 'visible' : ''} mb-10`}>
-          <h2 className="section-title mb-3">Work Experience</h2>
-          <p className="text-gray-600 dark:text-gray-400 text-lg">
+    <section
+      id="experience"
+      className="h-full rounded-2xl border border-emerald-100/90 dark:border-gray-800 bg-white/90 dark:bg-gray-900/80 p-6 sm:p-7 shadow-sm relative overflow-hidden"
+    >
+      <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-emerald-600 via-teal-500 to-sky-500 opacity-80" />
+      <div className="w-full">
+        <div ref={ref} className={`fade-up ${isVisible ? 'visible' : ''} mb-6`}>
+          <h2 className="section-title mb-2">Work Experience</h2>
+          <p className="text-gray-600 dark:text-gray-400 text-sm sm:text-base">
             20+ years delivering landmark landscape projects across the UAE &amp; beyond
           </p>
         </div>
 
-        <div className="w-full grid gap-6">
+        <div className="w-full grid gap-4">
           {experiences.map((exp, i) => (
             <ExperienceItem
               key={exp.id}

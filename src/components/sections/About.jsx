@@ -7,20 +7,20 @@ export default function About() {
   const { ref, isVisible } = useScrollAnimation();
 
   return (
-    <section id="about" className="py-12 sm:py-14 px-4 bg-white dark:bg-gray-950">
+    <section id="about" className="py-8 sm:py-10 px-6 sm:px-8 bg-white dark:bg-gray-950">
       <div className="max-w-6xl mx-auto">
         <div ref={ref} className={`fade-up ${isVisible ? 'visible' : ''}`}>
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-10 items-center">
             {/* Left: Text */}
             <div>
-              <h2 className="section-title mb-8">About Me</h2>
+              <h2 className="section-title mb-5">About Me</h2>
 
-              <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 mb-5">
+              <div className="flex items-center gap-2 text-xs sm:text-sm text-gray-500 dark:text-gray-400 mb-4">
                 <RiMapPinLine className="text-primary-500" size={16} />
                 Dubai, United Arab Emirates
               </div>
 
-              <div className="space-y-4 text-gray-600 dark:text-gray-400 leading-relaxed">
+              <div className="space-y-3 text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed">
                 <p>
                   I'm an innovative Landscape &amp; Agricultural Engineer with <strong className="text-gray-900 dark:text-white">15+ years of proven expertise</strong> in the UAE market. My career is defined by a unique ability to blend traditional horticulture with modern technology and AI-driven solutions.
                 </p>

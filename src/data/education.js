@@ -7,7 +7,7 @@ export const education = [
     year: '2005',
     description: 'Advanced degree in agricultural science with focus on sustainable farming practices and modern crop management techniques.',
     color: 'blue',
-    logo: '/images/logos/uaf.png',
+    logo: 'https://web.uaf.edu.pk/MainSite/img/agriloader.gif',
   },
   {
     id: 2,
@@ -17,7 +17,7 @@ export const education = [
     year: '2003',
     description: 'Comprehensive undergraduate degree covering core agronomy, horticulture, and agricultural engineering principles.',
     color: 'green',
-    logo: '/images/logos/uaf.png',
+    logo: 'https://web.uaf.edu.pk/MainSite/img/agriloader.gif',
   },
   {
     id: 3,

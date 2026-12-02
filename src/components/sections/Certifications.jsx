@@ -23,15 +23,13 @@ const iconMap = {
 
 export default function Certifications() {
   const { ref, isVisible } = useScrollAnimation();
-  const [activeTab, setActiveTab] = useState('all');
+  const [activeTab, setActiveTab] = useState('engineering');
   const [openId, setOpenId] = useState(null);
   const [activeModalCert, setActiveModalCert] = useState(null);
 
   const filteredCerts = certifications.filter((cert) => {
-    if (activeTab === 'all') return true;
     if (activeTab === 'software') return cert.category === 'software';
-    if (activeTab === 'engineering') return cert.category !== 'software';
-    return true;
+    return cert.category !== 'software';
   });
 
   const handleToggle = (id) => {
@@ -39,40 +37,47 @@ export default function Certifications() {
   };
 
   return (
-    <section id="certifications" className="py-12 sm:py-14 px-4 bg-white dark:bg-gray-950">
-      <div className="max-w-4xl mx-auto">
-        <div ref={ref} className={`fade-up ${isVisible ? 'visible' : ''} mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4`}>
-          <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 mb-3">
+    <section
+      id="certifications"
+      className="h-full rounded-2xl border border-emerald-100/90 dark:border-gray-800 bg-gray-50/70 dark:bg-gray-900/80 p-6 sm:p-7 shadow-sm relative overflow-hidden"
+    >
+      <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-emerald-600 via-teal-500 to-sky-500 opacity-80" />
+      <div className="w-full">
+        <div ref={ref} className={`fade-up ${isVisible ? 'visible' : ''} mb-5 flex flex-col gap-3`}>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60">
               <RiVerifiedBadgeFill size={14} />
               <span>Verified Qualifications</span>
             </div>
-            <h2 className="section-title mb-2">Certifications &amp; Credentials</h2>
-            <p className="text-gray-600 dark:text-gray-400 text-base sm:text-lg">
-              Software engineering credentials verified on Credential.net and specialized industry training
-            </p>
+
+            <Link
+              to="/credentials"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-emerald-700 dark:text-emerald-400 hover:text-emerald-900 dark:hover:text-emerald-300 transition group"
+            >
+              <span>View Full Gallery</span>
+              <RiArrowRightLine size={15} className="transition-transform group-hover:translate-x-1" />
+            </Link>
           </div>
 
-          <Link
-            to="/credentials"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-emerald-700 dark:text-emerald-400 hover:text-emerald-900 dark:hover:text-emerald-300 transition group self-start md:self-auto flex-shrink-0"
-          >
-            <span>View Full Gallery</span>
-            <RiArrowRightLine size={16} className="transition-transform group-hover:translate-x-1" />
-          </Link>
+          <div>
+            <h2 className="section-title mb-2">Certifications &amp; Credentials</h2>
+            <p className="text-gray-600 dark:text-gray-400 text-sm sm:text-base">
+              Verified software engineering &amp; specialized industry credentials
+            </p>
+          </div>
         </div>
 
         {/* Tab Filters */}
         <div className="flex flex-wrap gap-2 mb-6">
           <button
-            onClick={() => { setActiveTab('all'); setOpenId(null); }}
+            onClick={() => { setActiveTab('engineering'); setOpenId(null); }}
             className={`px-4 py-2 rounded-xl text-xs font-semibold transition ${
-              activeTab === 'all'
+              activeTab === 'engineering'
                 ? 'bg-gradient-to-r from-emerald-700 to-teal-600 text-white shadow-sm'
                 : 'bg-gray-100 dark:bg-gray-900 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-800'
             }`}
           >
-            All Credentials ({certifications.length})
+            Engineering &amp; Training ({certifications.filter(c => c.category !== 'software').length})
           </button>
           <button
             onClick={() => { setActiveTab('software'); setOpenId(null); }}
@@ -84,20 +89,10 @@ export default function Certifications() {
           >
             Software Development ({certifications.filter(c => c.category === 'software').length})
           </button>
-          <button
-            onClick={() => { setActiveTab('engineering'); setOpenId(null); }}
-            className={`px-4 py-2 rounded-xl text-xs font-semibold transition ${
-              activeTab === 'engineering'
-                ? 'bg-gradient-to-r from-emerald-700 to-teal-600 text-white shadow-sm'
-                : 'bg-gray-100 dark:bg-gray-900 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-800'
-            }`}
-          >
-            Engineering &amp; Training ({certifications.filter(c => c.category !== 'software').length})
-          </button>
         </div>
 
         {/* Collapsible Certifications List */}
-        <div className="w-full grid gap-5">
+        <div className="w-full grid gap-4">
           {filteredCerts.map((cert) => {
             const Icon = iconMap[cert.icon] || RiMedalLine;
             const isSoftware = cert.category === 'software';

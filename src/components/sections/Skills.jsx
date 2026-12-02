@@ -132,24 +132,28 @@ const SKILL_GROUPS = [
 
 export default function Skills() {
   const { ref, isVisible } = useScrollAnimation();
-  const [openId, setOpenId] = useState('landscape');
+  const [openId, setOpenId] = useState(null);
 
   const handleToggle = (id) => {
     setOpenId((prev) => (prev === id ? null : id));
   };
 
   return (
-    <section id="skills" className="py-12 sm:py-14 px-4 bg-gray-50 dark:bg-gray-900">
-      <div className="max-w-4xl mx-auto">
-        <div ref={ref} className={`fade-up ${isVisible ? 'visible' : ''} mb-10`}>
-          <h2 className="section-title mb-3">Skills</h2>
-          <p className="text-gray-600 dark:text-gray-400 text-lg">
+    <section
+      id="skills"
+      className="h-full rounded-2xl border border-emerald-100/90 dark:border-gray-800 bg-white/90 dark:bg-gray-900/80 p-6 sm:p-7 shadow-sm relative overflow-hidden"
+    >
+      <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-emerald-600 via-teal-500 to-sky-500 opacity-80" />
+      <div className="w-full">
+        <div ref={ref} className={`fade-up ${isVisible ? 'visible' : ''} mb-6`}>
+          <h2 className="section-title mb-2">Skills</h2>
+          <p className="text-gray-600 dark:text-gray-400 text-sm sm:text-base">
             Two decades of cross-disciplinary mastery
           </p>
         </div>
 
         {/* Collapsible Skill Categories (MagicUI-style rows + pill badges) */}
-        <div className="w-full grid gap-5">
+        <div className="w-full grid gap-4">
           {SKILL_GROUPS.map((group) => {
             const Icon = group.icon || RiToolsLine;
             const isOpen = openId === group.id;

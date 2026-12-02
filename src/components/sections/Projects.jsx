@@ -30,17 +30,17 @@ export default function Projects() {
   const hasMore = filtered.length > PAGE_SIZE && !showAll;
 
   return (
-    <section id="projects" className="py-12 sm:py-14 px-4 bg-gray-50 dark:bg-gray-900">
+    <section id="projects" className="py-8 sm:py-10 px-6 sm:px-8 bg-gray-50 dark:bg-gray-900">
       <div className="max-w-7xl mx-auto">
         <div ref={ref} className={`fade-up ${isVisible ? 'visible' : ''} mb-3`}>
-          <h2 className="section-title mb-3">Featured Projects</h2>
-          <p className="text-gray-600 dark:text-gray-400 mb-10 text-lg max-w-2xl">
+          <h2 className="section-title mb-2">Featured Projects</h2>
+          <p className="text-gray-600 dark:text-gray-400 mb-6 text-sm sm:text-base max-w-2xl">
             Explore my work across landscape engineering, agritech research, and AI-powered technology solutions
           </p>
         </div>
 
         {/* Filter Buttons */}
-        <div className="flex flex-wrap gap-3 mb-10">
+        <div className="flex flex-wrap gap-2.5 mb-7">
           {FILTERS.map(({ key, label, icon: Icon }) => (
             <button
               key={key}
@@ -58,7 +58,7 @@ export default function Projects() {
         </div>
 
         {/* Projects Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
           {displayed.map((project, i) => (
             <ProjectCard key={project.id} project={project} delay={i * 60} />
           ))}
